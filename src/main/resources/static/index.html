@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Hospital Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✚</div><div><strong>MediCare</strong><span>HOSPITAL ADMIN</span></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="dashboard"><span>▦</span> Overview</button>
+    <button class="nav-item" data-view="patients"><span>♙</span> Patients</button>
+    <button class="nav-item" data-view="doctors"><span>⚕</span> Doctors</button>
+    <button class="nav-item" data-view="appointments"><span>▣</span> Appointments</button>
+    <button class="nav-item" data-view="billing"><span>▤</span> Billing</button>
+    <div class="sidebar-bottom"><div class="support-icon">?</div><div><b>Need assistance?</b><small>Contact system support</small></div></div>
+    <div class="profile"><div class="avatar">LA</div><div><b>Hospital Admin</b><small>Administrator</small></div><span class="dots">•••</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><h1 id="page-title">Good morning, Admin <span class="wave">✦</span></h1><p class="subhead" id="page-subtitle">Here's what's happening at your hospital today.</p></div>
+      <div class="top-actions"><div class="today" id="today"></div><div class="top-avatar">LA</div></div>
+    </header>
+
+    <section id="dashboard-view" class="view">
+      <div class="welcome-banner"><div><span class="eyebrow">HOSPITAL AT A GLANCE</span><h2>Care that connects.<br><em>Operations made simple.</em></h2><p>Manage your hospital's daily activities from one place.</p></div><div class="banner-art"><div class="circle c1"></div><div class="circle c2"></div><div class="medical-cross">✚</div><div class="pulse-line">⌁</div></div></div>
+      <div class="section-heading"><div><h2>Overview</h2><p>Your hospital's key numbers</p></div><button class="btn btn-light" onclick="loadAll()">↻ Refresh</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total patients</span><span class="stat-icon teal">♙</span></div><strong id="stat-patients">0</strong><small>Registered patients</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Medical staff</span><span class="stat-icon violet">⚕</span></div><strong id="stat-doctors">0</strong><small>Available doctors</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Appointments</span><span class="stat-icon amber">▣</span></div><strong id="stat-appointments">0</strong><small>Total bookings</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Generated bills</span><span class="stat-icon rose">▤</span></div><strong id="stat-bills">0</strong><small>Billing records</small></article>
+      </div>
+      <div class="content-grid">
+        <div class="panel"><div class="panel-heading"><div><h3>Recent appointments</h3><p>Latest scheduled visits</p></div><button class="text-btn" onclick="showView('appointments')">View all →</button></div><div id="recent-appointments" class="table-wrap"><div class="empty">No appointments yet. Create your first booking.</div></div></div>
+        <div class="panel quick-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Common tasks, one click away</p></div></div><button class="quick-action" onclick="showView('patients')"><span class="quick-icon teal">＋</span><span><b>Register patient</b><small>Add a new patient record</small></span><i>→</i></button><button class="quick-action" onclick="showView('doctors')"><span class="quick-icon violet">⚕</span><span><b>Add doctor</b><small>Update your medical team</small></span><i>→</i></button><button class="quick-action" onclick="showView('appointments')"><span class="quick-icon amber">▣</span><span><b>Book appointment</b><small>Schedule a patient visit</small></span><i>→</i></button><button class="quick-action" onclick="showView('billing')"><span class="quick-icon rose">₹</span><span><b>Create bill</b><small>Generate a patient bill</small></span><i>→</i></button></div>
+      </div>
+    </section>
+
+    <section id="patients-view" class="view hidden">
+      <div class="section-heading"><div><h2>Patient management</h2><p>Register and manage patient records</p></div><button class="btn btn-primary" onclick="openModal('patient-modal')">＋ Add patient</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>All patients</h3><p>Patient directory</p></div><input class="search" id="patient-search" placeholder="Search patients..." oninput="renderPatients()"></div><div id="patients-table" class="table-wrap"></div></div>
+    </section>
+
+    <section id="doctors-view" class="view hidden">
+      <div class="section-heading"><div><h2>Doctor management</h2><p>Manage your hospital's medical team</p></div><button class="btn btn-primary" onclick="openModal('doctor-modal')">＋ Add doctor</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Medical team</h3><p>Registered doctors and specializations</p></div></div><div id="doctors-grid" class="doctor-grid"></div></div>
+    </section>
+
+    <section id="appointments-view" class="view hidden">
+      <div class="section-heading"><div><h2>Appointments</h2><p>Schedule and track patient visits</p></div><button class="btn btn-primary" onclick="openModal('appointment-modal')">＋ Book appointment</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Appointment schedule</h3><p>All bookings and their current status</p></div></div><div id="appointments-table" class="table-wrap"></div></div>
+    </section>
+
+    <section id="billing-view" class="view hidden">
+      <div class="section-heading"><div><h2>Billing & payments</h2><p>Create and review patient bills</p></div><button class="btn btn-primary" onclick="openModal('bill-modal')">＋ Create bill</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Billing records</h3><p>Generated patient bills</p></div></div><div id="bills-table" class="table-wrap"></div></div>
+    </section>
+    <footer>© 2026 MediCare Hospital Management System <span>Built for better care operations</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="patient-modal"><form class="modal" onsubmit="submitPatient(event)"><div class="modal-head"><div><span class="eyebrow">PATIENT RECORD</span><h2>Register patient</h2></div><button type="button" class="close" onclick="closeModal('patient-modal')">×</button></div><label>Full name<input name="name" required maxlength="120" placeholder="Enter patient name"></label><div class="form-row"><label>Age<input name="age" type="number" min="1" max="120" required placeholder="Age"></label><label>Phone<input name="phone" required maxlength="20" placeholder="Phone number"></label></div><label>Email <small>(optional)</small><input name="email" type="email" placeholder="patient@email.com"></label><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('patient-modal')">Cancel</button><button class="btn btn-primary">Save patient</button></div></form></div>
+
+<div class="modal-backdrop hidden" id="doctor-modal"><form class="modal" onsubmit="submitDoctor(event)"><div class="modal-head"><div><span class="eyebrow">MEDICAL TEAM</span><h2>Add doctor</h2></div><button type="button" class="close" onclick="closeModal('doctor-modal')">×</button></div><label>Doctor name<input name="name" required placeholder="Dr. Full Name"></label><label>Specialization<input name="specialization" required placeholder="e.g. Cardiology"></label><div class="form-row"><label>Phone<input name="phone" placeholder="Phone number"></label><label>Email<input name="email" type="email" placeholder="doctor@hospital.com"></label></div><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('doctor-modal')">Cancel</button><button class="btn btn-primary">Save doctor</button></div></form></div>
+
+<div class="modal-backdrop hidden" id="appointment-modal"><form class="modal" onsubmit="submitAppointment(event)"><div class="modal-head"><div><span class="eyebrow">SCHEDULE VISIT</span><h2>Book appointment</h2></div><button type="button" class="close" onclick="closeModal('appointment-modal')">×</button></div><label>Patient<select name="patientId" id="appointment-patient" required></select></label><label>Doctor<select name="doctorId" id="appointment-doctor" required></select></label><label>Date & time<input name="appointmentDateTime" type="datetime-local" required></label><label>Reason <small>(optional)</small><textarea name="reason" rows="3" placeholder="Brief reason for visit"></textarea></label><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('appointment-modal')">Cancel</button><button class="btn btn-primary">Confirm booking</button></div></form></div>
+
+<div class="modal-backdrop hidden" id="bill-modal"><form class="modal" onsubmit="submitBill(event)"><div class="modal-head"><div><span class="eyebrow">PATIENT BILLING</span><h2>Create bill</h2></div><button type="button" class="close" onclick="closeModal('bill-modal')">×</button></div><label>Patient<select name="patientId" id="bill-patient" required></select></label><label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="Enter amount"></label><label>Description<input name="description" maxlength="255" placeholder="e.g. Consultation fee"></label><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('bill-modal')">Cancel</button><button class="btn btn-primary">Generate bill</button></div></form></div>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

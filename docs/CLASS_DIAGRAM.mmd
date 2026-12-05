@@ -1,0 +1,52 @@
+classDiagram
+    class Patient {
+      Long id
+      String name
+      Integer age
+      String phone
+      String email
+    }
+    class Doctor {
+      Long id
+      String name
+      String specialization
+      String phone
+      String email
+    }
+    class Appointment {
+      Long id
+      LocalDateTime appointmentDateTime
+      String reason
+      AppointmentStatus status
+    }
+    class Bill {
+      Long id
+      BigDecimal amount
+      String description
+      BillStatus status
+      LocalDateTime createdAt
+    }
+    class PatientController
+    class DoctorController
+    class AppointmentController
+    class BillController
+    class PatientService
+    class DoctorService
+    class AppointmentService
+    class BillingService
+    class PatientRepository
+    class DoctorRepository
+    class AppointmentRepository
+    class BillRepository
+
+    Patient "1" --> "0..*" Appointment
+    Doctor "1" --> "0..*" Appointment
+    Patient "1" --> "0..*" Bill
+    PatientController --> PatientService
+    DoctorController --> DoctorService
+    AppointmentController --> AppointmentService
+    BillController --> BillingService
+    PatientService --> PatientRepository
+    DoctorService --> DoctorRepository
+    AppointmentService --> AppointmentRepository
+    BillingService --> BillRepository
